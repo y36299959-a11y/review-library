@@ -33,3 +33,16 @@ h2{font-size:clamp(1.22rem,2.5vw,1.65rem)}
 .mat-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .9rem}.mat-index a{padding:.45rem 0;border-top:1px solid var(--line)}
 @media(max-width:640px){.directory,.mat-index{grid-template-columns:1fr}}
 @media print{.pages,.backlink{display:none}}
+
+.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.chapter-grid section{background:#fff;border:1px solid #cad9d4;border-radius:9px;padding:1rem 1.15rem;margin:0}
+.chapter-grid h2{font:700 1.22rem/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#18483e;margin:0 0 .6rem}
+.chapter-list{list-style:none;margin:0;padding:0}.chapter-list li{margin:0;border-top:1px solid #dce5e2}
+.chapter-list a{display:grid;grid-template-columns:3.5rem 1fr;align-items:baseline;gap:.55rem;text-decoration:none;padding:.78rem .15rem;color:#162f36;line-height:1.45}
+.chapter-list small{color:#3d6558;font-size:.88rem}.chapter-list a:hover span,.chapter-list a:focus-visible span{text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:650px){.chapter-grid{grid-template-columns:1fr}}
+
+details.worked{margin:.85rem 0 0;border:1px solid var(--line);border-radius:7px;padding:0 .8rem}
+details.worked>summary{padding:.8rem 0}details.worked[open]{padding-bottom:.8rem}
+details.worked p{padding-left:0}
+@media print{details.worked::details-content{display:contents;content-visibility:visible}}

@@ -15,34 +15,24 @@ h2{font-size:clamp(32px,5vw,48px);line-height:1.25}h2 a{color:var(--ink);text-de
 .sketch{margin:0;background:#e8f1ec;border:1px solid #cbdbd1;border-radius:6px;padding:12px 18px 8px}.sketch canvas{display:block;width:100%;height:116px}.sketch figcaption{font-size:14px;text-align:center;color:#3c6055}
 .contents{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contents>div{border-top:1px solid var(--edge);padding-top:14px}.contents h3{font-size:18px;margin:0 0 8px}.chapters{display:flex;flex-wrap:wrap;gap:5px 16px;list-style:none;padding:0;margin:0}.chapters a{display:inline-block;padding-block:2px}main{padding-bottom:48px}
 @media(max-width:600px){.subject,.contents{grid-template-columns:1fr;gap:21px}.intro{padding-block:34px 24px}.subject{margin-bottom:20px}.sketch canvas{height:95px}.brand{padding-block:13px}}
+
+.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.chapter-grid section{background:#fff;border:1px solid #cad9d4;border-radius:9px;padding:1rem 1.15rem;margin:0}
+.chapter-grid h2{font:700 1.22rem/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#18483e;margin:0 0 .6rem}
+.chapter-list{list-style:none;margin:0;padding:0}.chapter-list li{margin:0;border-top:1px solid #dce5e2}
+.chapter-list a{display:grid;grid-template-columns:3.5rem 1fr;align-items:baseline;gap:.55rem;text-decoration:none;padding:.78rem .15rem;color:#162f36;line-height:1.45}
+.chapter-list small{color:#3d6558;font-size:.88rem}.chapter-list a:hover span,.chapter-list a:focus-visible span{text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:650px){.chapter-grid{grid-template-columns:1fr}}
+article>h2{font-size:1.8rem;margin:0 0 .85rem}.intro{padding-block:1.8rem 1rem}article{padding-top:1.1rem}
 </style>
 </head>
 <body>
 <header><div class="wrap brand"><span class="mark" aria-hidden="true"></span>复习资料库</div></header>
 <main class="wrap">
 <div class="intro"><h1>学科目录</h1><p>按学科查阅讲义、公式和例题，或直接进入要复习的章节。</p></div>
-<article aria-labelledby="mechanics">
-<div class="subject"><div><h2 id="mechanics"><a href="subjects/engineering-mechanics/index.html">工程力学</a></h2><p class="meta">理论力学 4 章 · 材料力学 1 章</p><a class="enter" href="subjects/engineering-mechanics/index.html">查看章节目录</a></div>
-<figure class="sketch"><canvas id="beam" role="img" aria-label="简支梁跨中受向下集中力 P，左右两端各有向上的支反力 P/2"></canvas><figcaption>简支梁跨中受力示意</figcaption></figure></div>
-<div class="contents"><div><h3>理论力学</h3><ul class="chapters">
-<li><a href="subjects/engineering-mechanics/forces.html">受力分析</a></li><li><a href="subjects/engineering-mechanics/plane.html">平面力系</a></li><li><a href="subjects/engineering-mechanics/space.html">空间力系</a></li><li><a href="subjects/engineering-mechanics/friction.html">摩擦</a></li><li><a href="subjects/engineering-mechanics/quiz.html">考前自测</a></li></ul></div>
-<div><h3>材料力学</h3><ul class="chapters"><li><a href="subjects/engineering-mechanics/materials.html">第一章　绪论</a></li><li><a href="subjects/engineering-mechanics/m-check.html">本章自测</a></li></ul></div></div>
-</article></main>
+<article aria-labelledby="mechanics"><h2 id="mechanics"><a href="subjects/engineering-mechanics/index.html">工程力学</a></h2><div class="chapter-grid"><section><h2>理论力学</h2><ul class="chapter-list"><li><a href="subjects/engineering-mechanics/forces.html"><small>第一章</small><span>静力学公理和物体的受力分析</span></a></li><li><a href="subjects/engineering-mechanics/plane.html"><small>第二章</small><span>平面力系</span></a></li><li><a href="subjects/engineering-mechanics/space.html"><small>第三章</small><span>空间力系</span></a></li><li><a href="subjects/engineering-mechanics/friction.html"><small>第四章</small><span>摩擦</span></a></li><li><a href="subjects/engineering-mechanics/quiz.html"><small>练习</small><span>考前自测</span></a></li></ul></section><section><h2>材料力学</h2><ul class="chapter-list"><li><a href="subjects/engineering-mechanics/materials.html"><small>第一章</small><span>绪论</span></a></li></ul></section></div></article></main>
 <script>
 const oldChapters = new Set(['materials','m-task','m-model','m-load','m-section','m-strain','m-mode','m-check','forces','plane','space','friction','quiz']);
 function followChapter(){if(oldChapters.has(location.hash.slice(1))) location.replace('subjects/engineering-mechanics/index.html'+location.hash)}
 followChapter();addEventListener('hashchange',followChapter);
-const canvas=document.querySelector('#beam');
-function drawBeam(){
-  const width=canvas.clientWidth,height=canvas.clientHeight,ratio=window.devicePixelRatio||1;
-  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
-  const c=canvas.getContext('2d');c.scale(ratio,ratio);
-  const scale=Math.min(width/320,height/112);c.translate((width-320*scale)/2,(height-112*scale)/2);c.scale(scale,scale);
-  function line(points,color,close=false){c.strokeStyle=color;c.lineWidth=2;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();c.stroke()}
-  function arrow(x,a,b,color){const sign=Math.sign(b-a);line([[x,a],[x,b]],color);line([[x-4,b-sign*7],[x,b],[x+4,b-sign*7]],color)}
-  c.fillStyle='#254e45';c.fillRect(32,50,256,6);line([[49,57],[40,72],[58,72]],'#254e45',true);line([[271,57],[262,72],[280,72]],'#254e45',true);
-  line([[37,76],[61,76]],'#254e45');for(const x of [265,277]){c.beginPath();c.arc(x,76,3,0,Math.PI*2);c.stroke()}line([[258,82],[284,82]],'#254e45');
-  arrow(160,8,47,'#a94225');arrow(35,100,59,'#266e64');arrow(285,100,59,'#266e64');c.font='italic 16px Georgia,serif';c.fillStyle='#883b25';c.fillText('P',169,25);c.fillStyle='#254e45';c.fillText('P/2',45,103);c.fillText('P/2',248,103)
-}
-new ResizeObserver(drawBeam).observe(canvas);
 </script></body></html>
