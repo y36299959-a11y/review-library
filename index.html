@@ -9,32 +9,22 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif}a{color:var(--green);text-underline-offset:.24em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #cb622a;outline-offset:4px}
 .wrap{max-width:1030px;margin:auto;padding-inline:clamp(20px,5vw,60px)}
 header{border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:12px;padding-block:20px;font-weight:700}.mark{width:21px;height:23px;border:2px solid var(--green);border-radius:2px 5px 4px 2px;box-shadow:inset 4px 0 #cee3d9}
-h1,h2,h3,p{margin:0}h1,h2{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif}h1{font-size:clamp(42px,7vw,70px);line-height:1.2;letter-spacing:-.05em}.intro{padding-top:clamp(40px,8vw,86px);padding-bottom:32px}.intro p{margin-top:14px;color:var(--muted)}
-article{border-block:1px solid var(--edge);padding-block:26px 30px}.subject{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;margin-bottom:26px}
-h2{font-size:clamp(32px,5vw,48px);line-height:1.25}h2 a{color:var(--ink);text-decoration:none}h2 a:hover{text-decoration:underline}.meta{color:var(--muted);margin:10px 0 18px}.enter{display:inline-block;border-radius:5px;background:var(--green);color:white;padding:9px 17px;text-decoration:none;font-weight:650}.enter:hover{background:#0c473e}
-.sketch{margin:0;background:#e8f1ec;border:1px solid #cbdbd1;border-radius:6px;padding:12px 18px 8px}.sketch canvas{display:block;width:100%;height:116px}.sketch figcaption{font-size:14px;text-align:center;color:#3c6055}
-.contents{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contents>div{border-top:1px solid var(--edge);padding-top:14px}.contents h3{font-size:18px;margin:0 0 8px}.chapters{display:flex;flex-wrap:wrap;gap:5px 16px;list-style:none;padding:0;margin:0}.chapters a{display:inline-block;padding-block:2px}main{padding-bottom:48px}
-@media(max-width:600px){.subject,.contents{grid-template-columns:1fr;gap:21px}.intro{padding-block:34px 24px}.subject{margin-bottom:20px}.sketch canvas{height:95px}.brand{padding-block:13px}}
-
-.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
-.chapter-grid section{background:#fff;border:1px solid #cad9d4;border-radius:9px;padding:1rem 1.15rem;margin:0}
-.chapter-grid h2{font:700 1.22rem/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#18483e;margin:0 0 .6rem}
-.chapter-list{list-style:none;margin:0;padding:0}.chapter-list li{margin:0;border-top:1px solid #dce5e2}
-.chapter-list a{display:grid;grid-template-columns:3.5rem 1fr;align-items:baseline;gap:.55rem;text-decoration:none;padding:.78rem .15rem;color:#162f36;line-height:1.45}
-.chapter-list small{color:#3d6558;font-size:.88rem}.chapter-list a:hover span,.chapter-list a:focus-visible span{text-decoration:underline;text-underline-offset:.22em}
-@media(max-width:650px){.chapter-grid{grid-template-columns:1fr}}
-article>h2{font-size:1.8rem;margin:0 0 .85rem}.intro{padding-block:1.8rem 1rem}article{padding-top:1.1rem}
+h1{font:700 clamp(36px,6vw,60px)/1.2 "Noto Serif CJK SC","Songti SC",SimSun,serif;margin:clamp(32px,6vw,64px) 0 24px}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:48px}
+.subjects a{display:flex;align-items:center;min-height:100px;padding:20px 24px;background:white;border:1px solid var(--edge);border-radius:8px;text-decoration:none;color:var(--ink);font-size:clamp(22px,3vw,30px);font-weight:650}
+.subjects a:hover,.subjects a:focus-visible{border-color:var(--green);color:var(--green);background:#f1f6f2}
+@media(max-width:600px){.subjects{grid-template-columns:1fr;gap:12px}.subjects a{min-height:76px}.brand{padding-block:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap brand"><span class="mark" aria-hidden="true"></span>复习资料库</div></header>
 <main class="wrap">
-<div class="intro"><h1>学科目录</h1><p>按学科查阅讲义、公式和例题，或直接进入要复习的章节。</p></div>
-<article aria-labelledby="mechanics"><h2 id="mechanics"><a href="subjects/engineering-mechanics/index.html">工程力学</a></h2><div class="chapter-grid"><section><h2>理论力学</h2><ul class="chapter-list"><li><a href="subjects/engineering-mechanics/forces.html"><small>第一章</small><span>静力学公理和物体的受力分析</span></a></li><li><a href="subjects/engineering-mechanics/plane.html"><small>第二章</small><span>平面力系</span></a></li><li><a href="subjects/engineering-mechanics/space.html"><small>第三章</small><span>空间力系</span></a></li><li><a href="subjects/engineering-mechanics/friction.html"><small>第四章</small><span>摩擦</span></a></li><li><a href="subjects/engineering-mechanics/quiz.html"><small>练习</small><span>考前自测</span></a></li></ul></section><section><h2>材料力学</h2><ul class="chapter-list"><li><a href="subjects/engineering-mechanics/materials.html"><small>第一章</small><span>绪论</span></a></li></ul></section></div></article>
-<article aria-labelledby="marxism">
-  <h2 id="marxism"><a href="subjects/principles-of-marxism/index.html">马克思主义原理</a></h2>
-  <p>暂无复习资料。</p>
-</article></main>
+  <h1 id="catalog">学科目录</h1>
+  <nav class="subjects" aria-labelledby="catalog">
+    <a id="mechanics" href="subjects/engineering-mechanics/index.html">工程力学</a>
+    <a id="marxism" href="subjects/principles-of-marxism/index.html">马克思主义原理</a>
+  </nav>
+</main>
 <script>
 const oldChapters = new Set(['materials','m-task','m-model','m-load','m-section','m-strain','m-mode','m-check','forces','plane','space','friction','quiz']);
 function followChapter(){if(oldChapters.has(location.hash.slice(1))) location.replace('subjects/engineering-mechanics/index.html'+location.hash)}
