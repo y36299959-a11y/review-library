@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复习资料库 · 学科目录</title>
+<meta name="description" content="按学科查阅复习讲义、公式图解和分步例题。">
+<style>
+:root{color-scheme:light;--ink:#152f3c;--muted:#506571;--edge:#cbd6d9;--paper:#fbfcfa;--green:#115b50}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif}a{color:var(--green);text-underline-offset:.24em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #cb622a;outline-offset:4px}
+.wrap{max-width:1030px;margin:auto;padding-inline:clamp(20px,5vw,60px)}
+header{border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:12px;padding-block:20px;font-weight:700}.mark{width:21px;height:23px;border:2px solid var(--green);border-radius:2px 5px 4px 2px;box-shadow:inset 4px 0 #cee3d9}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif}h1{font-size:clamp(42px,7vw,70px);line-height:1.2;letter-spacing:-.05em}.intro{padding-top:clamp(40px,8vw,86px);padding-bottom:32px}.intro p{margin-top:14px;color:var(--muted)}
+article{border-block:1px solid var(--edge);padding-block:26px 30px}.subject{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;margin-bottom:26px}
+h2{font-size:clamp(32px,5vw,48px);line-height:1.25}h2 a{color:var(--ink);text-decoration:none}h2 a:hover{text-decoration:underline}.meta{color:var(--muted);margin:10px 0 18px}.enter{display:inline-block;border-radius:5px;background:var(--green);color:white;padding:9px 17px;text-decoration:none;font-weight:650}.enter:hover{background:#0c473e}
+.sketch{margin:0;background:#e8f1ec;border:1px solid #cbdbd1;border-radius:6px;padding:12px 18px 8px}.sketch canvas{display:block;width:100%;height:116px}.sketch figcaption{font-size:14px;text-align:center;color:#3c6055}
+.contents{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contents>div{border-top:1px solid var(--edge);padding-top:14px}.contents h3{font-size:18px;margin:0 0 8px}.chapters{display:flex;flex-wrap:wrap;gap:5px 16px;list-style:none;padding:0;margin:0}.chapters a{display:inline-block;padding-block:2px}main{padding-bottom:48px}
+@media(max-width:600px){.subject,.contents{grid-template-columns:1fr;gap:21px}.intro{padding-block:34px 24px}.subject{margin-bottom:20px}.sketch canvas{height:95px}.brand{padding-block:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><span class="mark" aria-hidden="true"></span>复习资料库</div></header>
+<main class="wrap">
+<div class="intro"><h1>学科目录</h1><p>按学科查阅讲义、公式和例题，或直接进入要复习的章节。</p></div>
+<article aria-labelledby="mechanics">
+<div class="subject"><div><h2 id="mechanics"><a href="subjects/engineering-mechanics/index.html">工程力学</a></h2><p class="meta">理论力学 4 章 · 材料力学 1 章</p><a class="enter" href="subjects/engineering-mechanics/index.html">阅读讲义</a></div>
+<figure class="sketch"><canvas id="beam" role="img" aria-label="简支梁跨中受向下集中力 P，左右两端各有向上的支反力 P/2"></canvas><figcaption>简支梁跨中受力示意</figcaption></figure></div>
+<div class="contents"><div><h3>理论力学</h3><ul class="chapters">
+<li><a href="subjects/engineering-mechanics/index.html#forces">受力分析</a></li><li><a href="subjects/engineering-mechanics/index.html#plane">平面力系</a></li><li><a href="subjects/engineering-mechanics/index.html#space">空间力系</a></li><li><a href="subjects/engineering-mechanics/index.html#friction">摩擦</a></li><li><a href="subjects/engineering-mechanics/index.html#quiz">考前自测</a></li></ul></div>
+<div><h3>材料力学</h3><ul class="chapters"><li><a href="subjects/engineering-mechanics/index.html#materials">第一章　绪论</a></li><li><a href="subjects/engineering-mechanics/index.html#m-check">本章自测</a></li></ul></div></div>
+</article></main>
+<script>
+const oldChapters = new Set(['materials','m-task','m-model','m-load','m-section','m-strain','m-mode','m-check','forces','plane','space','friction','quiz']);
+function followChapter(){if(oldChapters.has(location.hash.slice(1))) location.replace('subjects/engineering-mechanics/index.html'+location.hash)}
+followChapter();addEventListener('hashchange',followChapter);
+const canvas=document.querySelector('#beam');
+function drawBeam(){
+  const width=canvas.clientWidth,height=canvas.clientHeight,ratio=window.devicePixelRatio||1;
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+  const c=canvas.getContext('2d');c.scale(ratio,ratio);
+  const scale=Math.min(width/320,height/112);c.translate((width-320*scale)/2,(height-112*scale)/2);c.scale(scale,scale);
+  function line(points,color,close=false){c.strokeStyle=color;c.lineWidth=2;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();c.stroke()}
+  function arrow(x,a,b,color){const sign=Math.sign(b-a);line([[x,a],[x,b]],color);line([[x-4,b-sign*7],[x,b],[x+4,b-sign*7]],color)}
+  c.fillStyle='#254e45';c.fillRect(32,50,256,6);line([[49,57],[40,72],[58,72]],'#254e45',true);line([[271,57],[262,72],[280,72]],'#254e45',true);
+  line([[37,76],[61,76]],'#254e45');for(const x of [265,277]){c.beginPath();c.arc(x,76,3,0,Math.PI*2);c.stroke()}line([[258,82],[284,82]],'#254e45');
+  arrow(160,8,47,'#a94225');arrow(35,100,59,'#266e64');arrow(285,100,59,'#266e64');c.font='italic 16px Georgia,serif';c.fillStyle='#883b25';c.fillText('P',169,25);c.fillStyle='#254e45';c.fillText('P/2',45,103);c.fillText('P/2',248,103)
+}
+new ResizeObserver(drawBeam).observe(canvas);
+</script></body></html>
