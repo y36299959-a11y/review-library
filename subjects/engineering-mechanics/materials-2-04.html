@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.4　材料拉伸试验与应力–应变曲线 · 材料力学</title><link rel="stylesheet" href="reader.css"></head>
+<body><a class="skip" href="#main">跳到正文</a><header><nav class="backlink" aria-label="当前位置"><a href="../../index.html">学科目录</a> / <a href="index.html">工程力学</a> / 材料力学 / <a href="materials-2.html">第二章</a></nav></header>
+<main class="reader" id="main"><section><p class="part">材料力学 · §2.4 · 课件第 32–44 页</p><h1>材料拉伸试验与应力–应变曲线</h1>
+<p>常温缓慢拉伸标准试样，记录载荷 F 和标距伸长量 ΔL。用原始截面积 A₀ 和原始标距 L₀ 换算出工程应力、工程应变，从而比较不同尺寸的试样。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi></mrow><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>L</mi></mrow><mrow><msub><mi>L</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div>
+<figure class="mechanism"><svg viewBox="0 0 480 211" role="img" aria-label="低碳钢工程应力–应变曲线示意。纵坐标采用原始截面积，图形未按比例绘制。" style="font-size:16px;fill:#17384c"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a13f27"/></marker></defs><path d="M50 180 L450 180" fill="none" stroke="#405e71" stroke-width="2.5"/><path d="M50 180 L50 24" fill="none" stroke="#405e71" stroke-width="2.5"/><text x="47" y="18" text-anchor="middle">σ</text><text x="453" y="198" text-anchor="middle">ε</text><path d="M50 180 L97 95 Q100 84 105 95 L109 99 L114 93 L120 98 L127 94 L136 96 L155 96 Q220 44 308 37 Q345 35 370 52 L414 80" fill="none" stroke="#126660" stroke-width="3"/><text x="81" y="137" text-anchor="middle">弹性</text><text x="137" y="122" text-anchor="middle">屈服</text><text x="223" y="83" text-anchor="middle">强化</text><text x="350" y="24" text-anchor="middle">峰值 σᵦ</text><text x="411" y="108" text-anchor="middle">颈缩</text></svg><figcaption>低碳钢工程应力–应变曲线示意。纵坐标采用原始截面积，图形未按比例绘制。</figcaption></figure>
+<h2>读低碳钢的四个阶段</h2>
+<p>① 弹性阶段：直线段斜率为弹性模量 E，直线终点对应比例极限 σₚ；弹性极限 σₑ 表示卸载后仍能恢复的上限。两者含义不同。② 屈服阶段：应变明显增加，应力近似不变或波动，通常以下屈服强度表征 σₛ。</p>
+<p>③ 强化阶段：继续塑性变形需要提高应力。④ 颈缩阶段：局部截面迅速收缩，工程应力从峰值 σᵦ 下降到断裂。工程应力使用原面积，曲线下降本身不能用来判定颈部真实应力也在下降。</p>
+<h2>卸载后剩下多少变形？</h2>
+<p>在线弹性近似下，从强化段卸载的斜率约为 E；卸载到零应力留下塑性应变。再次同向加载时，弹性范围通常扩大，剩余塑性降低，即冷作硬化。对没有明显屈服平台的材料，常从 ε = 0.002 作平行于初始弹性直线的直线，交点给出规定塑性延伸强度 Rₚ₀.₂。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><mrow><msub><mi>L</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C8;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>&#x02212;</mo><msub><mi>A</mi><mn>1</mn></msub></mrow><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow></math></div>
+<p class="note">L₁ 为断后对合标距，A₁ 为断口处最小截面积。课件以断后伸长率 5% 作为常规塑性、脆性分类参考；比较试验数据还应核对试样类型和标距。灰铸铁拉伸通常无明显屈服平台，断前塑性变形小，主要读取抗拉强度。</p>
+<details class="worked"><summary>补充算例 · 从载荷与变形读出三种不同指标</summary>
+<p>原面积 100 mm²，原标距 50 mm，最大载荷 40 kN，断后标距 61 mm、最小面积 60 mm²。抗拉强度取峰值载荷除以原面积，为 400 MPa；断后伸长率为 11/50 = 22%；断面收缩率为 40/100 = 40%。前者衡量强度，后两者衡量塑性。</p>
+</details></section><nav class="pages" aria-label="翻页"><a href="materials-2-03.html">上一节 · 斜截面上的正应力和切应力</a><a href="materials-2.html">第二章目录</a><a href="materials-2-05.html">下一节 · 材料压缩试验与拉压差异</a></nav></main></body></html>
