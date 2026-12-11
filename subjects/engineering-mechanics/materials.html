@@ -1,11 +1,88 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第一章　绪论 · 工程力学复习</title><link rel="stylesheet" href="reader.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一章　绪论 · 材料力学期末复习</title><link rel="stylesheet" href="reader.css"></head>
 <body><a class="skip" href="#main">跳到正文</a><header><nav class="backlink" aria-label="当前位置"><a href="../../index.html">学科目录</a> / <a href="index.html">工程力学</a> / 材料力学</nav></header>
 <main class="reader" id="main"><section id="materials">
 <p class="part">材料力学 · 第一章</p>
 <h1>绪论：从外力到截面，从位移到应变</h1>
 <p>钻床工作时，钻头受到一个向上的力。立柱截面会受拉、受剪，还是受弯？这取决于力相对于<strong>所选截面</strong>的位置和方向。同样，一个点向下移动了 0.025 mm，也要知道它和哪个点的距离或夹角发生了变化，才能求应变。这两道课件题贯穿本章。</p>
-<nav class="mat-index" aria-label="材料力学第一章目录"><a href="m-task.html">1.1 构件的三项要求</a><a href="m-model.html">1.2 四个基本假设</a><a href="m-load.html">1.3 外力分类</a><a href="m-section.html">1.4 截面法与应力</a><a href="m-strain.html">1.5 位移与应变</a><a href="m-mode.html">1.6 杆件变形</a><a href="m-check.html">本章自测</a></nav>
+<nav class="mat-index" aria-label="材料力学第一章目录"><a href="#m-task">1.1 构件的三项要求</a><a href="#m-model">1.2 四个基本假设</a><a href="#m-load">1.3 外力分类</a><a href="#m-section">1.4 截面法与应力</a><a href="#m-strain">1.5 位移与应变</a><a href="#m-mode">1.6 杆件变形</a><a href="#m-check">本章自测</a></nav>
 <p class="source">依据北京化工大学《工程力学》课程资源中“材料力学部分 → 第一章 绪论”的 35 页 PDF。下文页码对应课件；钻床与薄板两题依原题重画，补充算例和自测另行标明。<a href="https://course.buct.edu.cn/meol/jpk/course/layout/newpage/index.jsp?courseId=34206">打开课程</a></p>
-</section><nav class="pages" aria-label="翻页"><a href="index.html">章节目录</a><a href="m-task.html">下一页 · 1.1　构件的三项要求</a></nav></main></body></html>
+</section>
+<section id="m-task"><p class="part">§1.1 · 课件第 2–17 页</p><h2>构件承受载荷，要同时满足哪三项要求？</h2>
+<p>一台机器或一座结构可以拆分成若干承担载荷的部分，每个这样的部分称为<strong>构件</strong>。按几何形状有杆、板、壳体和块体。杆的长度远大于横截面尺寸；梁是以弯曲为主要变形的杆件。课程重点研究杆和梁，还要研究材料的力学性能，用来选择构件的形状、尺寸和材料，兼顾安全与经济性。</p>
+<table><thead><tr><th>要求</th><th>读题时找什么现象</th><th>课程实例怎样理解</th></tr></thead><tbody>
+<tr><td>强度</td><td>构件能否抵抗破坏？从断裂、开裂或过大的永久变形入手。</td><td>起落架连接销断裂。销子承担的载荷要通过有限的截面传递，应先查危险处材料能承受多大的应力。</td></tr>
+<tr><td>刚度</td><td>工作载荷下的变形是否在允许范围？常看挠度、转角或伸长。</td><td>车床加工时即便零件完好，刀具与工件的相对位移过大也会使加工尺寸超差。</td></tr>
+<tr><td>稳定性</td><td>受微小扰动后，构件能否保持原有的平衡形式？</td><td>脚手架受压立杆侧向支撑间距过大时，杆可能从近似直线状态突然侧弯。判断线索是平衡形式发生改变。</td></tr>
+</tbody></table><p class="note"><strong>考题中的因果顺序</strong>　“细长杆起初笔直，压力增大后突然侧弯，最后折断。”问最先出现的问题，答<strong>失稳</strong>；问最后的材料破坏，答<strong>断裂</strong>。同一个构件可以先后出现两种失效。</p></section>
+<section id="m-model"><p class="part">§1.2 · 课件第 18–20 页</p><h2>四个基本假设各解决一个建模问题</h2>
+<table><thead><tr><th>假设</th><th>做题时允许怎样处理</th><th>判断方法</th></tr></thead><tbody>
+<tr><td>连续性</td><td>把物质视为连续充满所占体积，可以定义一点的应力和应变。</td><td>课件的铸铁、钢材显微照片能看到组织。计算宏观杆件时，取样尺度足以平均这些微观差异。</td></tr>
+<tr><td>均匀性</td><td>同一种材料的力学性能随位置相同。</td><td>固定测试方向，换取样位置。若表层和芯部的材料性能明显不同，整体使用同一参数就需要论证。</td></tr>
+<tr><td>各向同性</td><td>在同一点沿不同方向测量，材料表现出相同的力学性能。</td><td>固定位置，换测试方向。木材顺纹与横纹的性能相差较大，是区分方向性的典型例子。</td></tr>
+<tr><td>小变形</td><td>变形相对原尺寸很小，且对受力几何关系的影响可忽略时，可按原形状和原力臂列平衡方程。</td><td>仍须计算伸长、挠度和转角。若杆的侧移明显改变外力的力臂，就要重新审视这一简化。</td></tr>
+</tbody></table><p><strong>自问一句：</strong>把一根均匀直杆拉长，杆内应力一定处处相同吗？均匀性描述<strong>材料参数</strong>。应力还取决于截面、载荷和约束，带孔处就可能出现较高的局部应力。</p></section>
+<section id="m-load"><p class="part">§1.3 · 课件第 21–22 页</p><h2>描述一个外力，需要说明它作用在哪里、怎样随时间施加</h2>
+<p>先圈定研究对象。其他物体施加给它的力都是外力，包括主动施加的<strong>载荷</strong>和支座施加的<strong>约束反力</strong>。同一对接触力，对整个组装件是内部相互作用，对拆出的单个零件就是外力。</p>
+<ul><li><strong>按作用位置。</strong>接触处的压力属于表面力；若接触区域相对构件很小，可把它理想化为集中力。重力分布于物体内部，属于体积力，课件也把惯性力列在体积力中。整根梁都受自重，在杆模型中可等效成沿长度分布的线载荷。</li><li><strong>按加载过程。</strong>静载荷从零缓慢增加后保持近似恒定，可忽略惯性效应。反复变化的交变载荷、突然撞击的冲击载荷属于动载荷。相同重物缓慢放上梁和从高处落到梁上，最大作用效果可能相差很大。</li></ul>
+<p class="note"><strong>补充算例</strong>　均布线载荷为 2 kN/m，覆盖 3 m，等效合力为 6 kN，作用在这段载荷的中点。若要计算覆盖区中间某截面的内力，须先截开，只把<strong>保留段上的载荷</strong>合成；整段 6 kN 不能直接搬到局部受力图上。</p></section>
+<section id="m-section"><p class="part">§1.4 · 课件第 23–27 页</p><h2>截面法先求内力，应力再描述它在截面上怎样分布</h2>
+<p>杆件受载后，一部分材料对相邻部分的作用通过截面传递。想知道某个位置传递了多大的力和力矩，就在该处作一个<strong>假想截面</strong>。对整根杆列平衡时，两侧内力成对抵消；单独取一侧，它们就出现在受力图上。</p>
+<ol><li><strong>截开并选一侧。</strong>标出截面形心 O，只保留已知外力多、未知量少的一侧。需要的支座反力可先由整体平衡求出。</li><li><strong>用内力替代移去部分。</strong>在 O 画截面上的合力（主矢）和合力矩（主矩）。箭头方向可以先假定；负值表示与假定箭头相反。同一截面的两侧内力大小相等、方向相反。</li><li><strong>列平衡。</strong>把所有保留的外力和截面内力放在同一张图上。力的投影和为零，对 O 的力矩和也为零。力臂取 O 到力作用线的垂直距离。</li></ol>
+<table><thead><tr><th>令局部 x 轴沿杆轴</th><th>沿杆轴 x</th><th>沿截面内 y、z 方向</th></tr></thead><tbody><tr><td>力分量（N）</td><td>轴力 N，拉伸或压缩</td><td>剪力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>y</mi></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>z</mi></msub></mrow></math>，使截面相对错动</td></tr><tr><td>力矩分量（N·m）</td><td>扭矩 T，使截面绕杆轴转动</td><td>弯矩 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>y</mi></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>z</mi></msub></mrow></math>，使杆轴弯曲</td></tr></tbody></table>
+<details class="worked"><summary>课件例题一 · 钻床立柱为什么同时受拉、受弯？</summary>
+<p>钻头受到向上的力 <i>P</i>。沿立柱水平截面 m–m 截开，取上半部。O 是截面形心，<i>a</i> 是 O 到钻头竖直作用线的水平距离。截面外法线向下，将拉力 <i>N</i> 假定向下，剪力 <i>Q</i> 假定向右，弯矩 <i>M</i> 假定为顺时针。</p>
+<figure class="mechanism"><svg viewBox="0 0 400 246" role="img" aria-labelledby="mill-title">
+    <title id="mill-title">钻床上半部的受力图，钻头向上受力，立柱截面传递向下的拉力和顺时针弯矩。</title>
+    <defs><marker id="mill-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ac3d26"/></marker></defs>
+
+    <g fill="#deebf0" stroke="#31526a" stroke-width="2.5"><path d="M100 154 V34 H125 V154Z"/><path d="M125 56 H282 V76 H125Z"/><path d="M265 48 H285 V92 L275 104 265 92Z"/></g>
+    <g fill="none" stroke="#57788c" stroke-width="1.5" stroke-dasharray="5 4"><path d="M49 154H177"/><path d="M275 103V187M112 154V185"/></g>
+    <g fill="none" stroke="#ac3d26" stroke-width="3.4" marker-end="url(#mill-tip)"><path d="M275 147V107"/><path d="M112 155V213"/><path d="M113 154H179"/><path d="M77 177A41 41 0 0 1 77 131"/></g>
+    <circle cx="112" cy="154" r="3" fill="#17334b"/><g stroke="#31526a" stroke-width="1.8"><path d="M120 186H275M120 181V191M275 181V191"/></g>
+    <g fill="#17334b" font-size="17"><text x="178" y="208">a</text><text x="115" y="145">O</text><text x="37" y="157">m</text><text x="181" y="145">m</text></g>
+    <g fill="#a32e1d" font-weight="700" font-size="18"><text x="288" y="129">P</text><text x="121" y="219">N</text><text x="180" y="174">Q</text><text x="45" y="188">M</text></g></svg><figcaption>钻床上半部的受力图。蓝色虚线是截面 m–m，尺寸 a 从形心 O 量到 P 的作用线。红色箭头表示假定的力或力矩方向。</figcaption></figure>
+<ol><li><strong>水平方向。</strong>保留段没有水平外力，故 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>F</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mi>Q</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。</li><li><strong>竖直方向。</strong>向上取正，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x02212;</mo><mi>N</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>P</mi></mrow></math>。截面上的箭头背离保留段，表示立柱受拉。</li><li><strong>绕 O 取矩。</strong>力 <i>P</i> 的作用线在 O 右侧，产生逆时针力矩；过 O 的 <i>N</i>、<i>Q</i> 对 O 的力矩均为零。故 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>a</mi><mo>&#x02212;</mo><mi>M</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>P</mi><mi>a</mi></mrow></math>。</li></ol>
+<p class="note"><strong>检验结果</strong>　将钻头向立柱轴线移近，<i>a</i> 变小，弯矩减小，轴力仍为 <i>P</i>。当作用线穿过 O 时，<i>a</i> 为零，弯矩消失。可见本题弯矩来自轴向力的偏心距。</p></details>
+<h3>从截面合力到一点的应力</h3>
+<p>在选定截面上，取含 M 点的小面积 ΔA，其上分布内力的合力为 Δ<strong>F</strong>。面积上的平均全应力与 M 点在<strong>该截面</strong>上的全应力分别为</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi mathvariant="bold">p</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi mathvariant="bold">F</mi></mrow><mrow><mi>&#x00394;</mi><mi>A</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="bold">p</mi><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>&#x00394;</mi><mi>A</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>&#x00394;</mi><mi mathvariant="bold">F</mi></mrow><mrow><mi>&#x00394;</mi><mi>A</mi></mrow></mfrac></mrow></math></div>
+<p>把全应力沿截面法向和切向分解，得到<strong>正应力 σ</strong>和<strong>切应力 τ</strong>。截面内力用 N、N·m，应力用 Pa；<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mo>&#x0002F;</mo><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup></mrow></mrow></math>。指定“一点的应力”时还要说明截面的方向，换一个截面，法向和切向都会变。</p>
+<p><strong>补充算例。</strong>某截面面积 100 mm²，轴力 2 kN。截面的平均正应力为 2000/100 = <strong>20 MPa</strong>。要把这个值用于每一点，还要有正应力均匀分布的依据。上面的钻床立柱同时有弯矩，只用 <i>N/A</i> 会漏掉弯曲引起的正应力差异。</p></section>
+<section id="m-strain"><p class="part">§1.5 · 课件第 28–30 页</p><h2>位移看一个点，应变看长度或夹角的变化</h2>
+<p><strong>位移</strong>描述点从原位置到新位置的移动，有方向，单位通常为 mm。<strong>变形</strong>描述形状或尺寸的改变。把整块薄板平移 5 mm，各点有位移，任意两点间距离和夹角都保持原值，因此应变为零。</p>
+<p><strong>线应变 ε。</strong>取一段初长为 L 的标距，变形后长度为 L′。平均线应变是长度改变量除以<strong>原长</strong>，伸长为正、缩短为负。沿指定方向把标距缩短到一点，得到该点该方向的线应变。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>&#x003B5;</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>L</mi><mi>&#x02032;</mi></msup><mo>&#x02212;</mo><mi>L</mi></mrow><mrow><mi>L</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mi>x</mi></msub><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>&#x00394;</mi><mi>x</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>&#x00394;</mi><mi>s</mi></mrow><mrow><mi>&#x00394;</mi><mi>x</mi></mrow></mfrac></mrow></math></div>
+<p>这里 Δs 是原长 Δx 那一小段的伸长量。线应变无量纲，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width="0.167em" /><mi>&#x003BC;</mi><mi>&#x003B5;</mi><mo>&#x0003D;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math>。<strong>切应变 γ</strong>描述过同一点的两条原本垂直的材料线的直角改变量，角度用弧度。若两边分别向内转 α、β，原直角减小 α+β；若整个直角一起转动而夹角不变，切应变为零。</p>
+<details class="worked"><summary>课件例题二 · 薄板角点下移，两个分母怎样选？</summary>
+<p>矩形板上边和左边固定，右边 ab 原长 200 mm，底边 ad 原长 250 mm。右下角 a 竖直下移 0.025 mm 至 a′，变形后的边仍为直线。求 ab 的平均线应变，以及 ab、ad 原直角的改变量大小。</p>
+<figure class="mechanism"><svg viewBox="0 0 400 246" role="img" aria-labelledby="plate-title">
+    <title id="plate-title">薄板上边和左边固定。右下角从 a 移至 a′，右边伸长，底边向下倾斜。</title>
+    <defs><marker id="plate-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ac3d26"/></marker></defs>
+
+    <defs><pattern id="hatch-mat" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M0 7L7 0" stroke="#60879a" stroke-width="1.5"/></pattern></defs>
+    <path d="M77 52H295V63H88V163H77Z" fill="url(#hatch-mat)"/>
+    <path d="M88 63H295V163H88Z" fill="#e2f1f4" stroke="#31526a" stroke-width="2"/>
+    <path d="M88 163L295 197V163" fill="#fce8dc" stroke="#ad442b" stroke-width="2.4"/>
+    <path d="M88 163H295" stroke="#31526a" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <g fill="none" stroke="#46667a" stroke-width="1.4"><path d="M88 37H295M88 32V42M295 32V42M54 63V163M49 63H59M49 163H59"/></g>
+    <path d="M318 165V196" fill="none" stroke="#ac3d26" stroke-width="2" marker-end="url(#plate-tip)"/>
+    <g fill="#17334b" font-size="16"><text x="159" y="30">250 mm</text><text transform="translate(43 143) rotate(-90)">200 mm</text><text x="70" y="54">c</text><text x="302" y="68">b</text><text x="72" y="178">d</text><text x="298" y="159">a</text><text x="292" y="217">a′</text><text x="322" y="184" font-size="14">0.025</text><text x="323" y="201" font-size="14">mm</text></g></svg><figcaption>实线框表示原位置，红色斜线表示变形后的底边 da′。图中将 0.025 mm 位移放大，以便看清转角。</figcaption></figure>
+<ol><li><strong>沿 ab 看长度。</strong>b 固定，a 沿 ab 的延长线下移，故右边伸长 0.025 mm。与这段伸长对应的原长为 200 mm。</li></ol>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x003B5;</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>0.025</mn></mrow><mrow><mn>200</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>125</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></div>
+<p><strong>再看夹角。</strong>右边仍竖直；d 固定，底边从 d 到 a′ 向右下方倾斜。把这条斜线与原底边组成直角三角形，对边是 0.025 mm，邻边是 250 mm。因此右下角的原直角变小，改变量大小为</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>tan</mi><mo stretchy="false">&#x0007C;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>0.025</mn></mrow><mrow><mn>250</mn></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02248;</mo><mn>1.00</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mspace width="0.167em" /><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></mrow></math></div>
+<p class="note"><strong>分母由测量对象决定。</strong>200 mm 是求伸长率的那条边的原长；250 mm 是求底边转角的水平投影。小角度时才有 tan γ ≈ γ，且 γ 要用弧度。125 με 是边 ab 的平均线应变；100 μrad 是直角改变量，两者表示不同的几何变化。</p></details></section>
+<section id="m-mode"><p class="part">§1.6 · 课件第 31–35 页</p><h2>从截面内力识别杆件的变形形式</h2>
+<p>先找杆的<strong>轴线</strong>和垂直于它的<strong>横截面</strong>。直杆、曲杆按轴线形状命名；等截面杆的横截面形状和大小沿轴线不变；“等直杆”同时满足轴线直、截面不变。再把截面内力沿杆的局部方向分解。</p>
+<table><thead><tr><th>基本形式</th><th>观察相邻横截面</th><th>典型内力和读题线索</th></tr></thead><tbody>
+<tr><td>拉伸、压缩</td><td>沿轴线相互远离或靠近，杆长改变。</td><td>轴力 N。直杆两端受沿轴线的等值反向力，偏心时还需检查弯矩。</td></tr>
+<tr><td>剪切</td><td>有沿截面相对错动的趋势。</td><td>剪力 Q。销钉连接中，方向相反、作用线相距很近的横向力可形成典型剪切。</td></tr>
+<tr><td>扭转</td><td>绕杆轴发生相对转动。</td><td>扭矩 T。判断力偶矩矢量是否沿杆轴，例如传动轴传递转矩。</td></tr>
+<tr><td>弯曲</td><td>截面绕横向轴相对转动，原先平直的杆轴变弯。</td><td>弯矩 M。横向力常同时产生剪力和弯矩；纯弯曲区段可以只有弯矩。</td></tr>
+</tbody></table><p><strong>组合变形</strong>是同一杆段同时出现多种基本变形。课件末页给出弯曲与剪切，以及弯曲、扭转与剪切的组合。遇到带横臂的轴，先将力向所求截面形心简化，再判断力矩矢量沿杆轴的分量和垂直杆轴的分量，即可分别识别扭转和弯曲。</p></section>
+<section id="m-check"><p class="part">材料力学 · 本章自测</p><h2>合上课件，试着回答</h2><p>以下三题为补充练习。课件第 35 页另列教材作业 1.4、1.6。</p>
+<details><summary>1　钻床上 P = 1.8 kN，a = 160 mm。把距离加倍，哪一个内力随之加倍？</summary><p>在原立柱截面上，N = 1.8 kN（拉力），Q = 0，M = 1.8 × 0.160 = 0.288 kN·m。距离加倍后，只有弯矩加倍到 0.576 kN·m。先换算 mm 和 m，才能用 kN·m 表示答案。</p></details>
+<details><summary>2　一根长 500 mm 的直杆，两端都沿轴线向右移动。左端移 0.20 mm，右端移 0.35 mm，平均线应变是多少？</summary><p>杆伸长的是两端位移之差 0.15 mm，因此平均线应变为 0.15/500 = 0.00030 = 300 με。两端共有的平移不会改变长度。</p></details>
+<details><summary>3　把课件薄板的宽度从 250 mm 增至 500 mm，板高和角点下移量相同。两项答案如何改变？</summary><p>右边伸长量和原长均相同，线应变仍是 125 με。底边转角的水平邻边加倍，切应变大小约减半，成为 50 μrad。可以在图上把底边画长，先判断斜率变化的方向。</p></details>
+<p class="source"><a href="#materials">返回材料力学第一章目录</a>　·　<a href="forces.html">复习理论力学</a></p></section><nav class="pages" aria-label="章节导航"><a href="index.html">工程力学章节目录</a><a href="materials-2.html">下一章 · 拉伸、压缩与剪切</a></nav></main><script src="bookmarks.js"></script></body></html>
