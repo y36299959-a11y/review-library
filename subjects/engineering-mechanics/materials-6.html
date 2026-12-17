@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第六章　弯曲变形 · 材料力学知识体系</title><link rel="stylesheet" href="reader.css">
+<style>button{font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--blue);padding:.3rem .55rem;cursor:pointer}
+aside nav a[aria-current]{border-color:var(--reaction);color:var(--reaction);font-weight:700;background:var(--box)}
+html[data-dark]{color-scheme:dark;--page:#0d1922;--paper:#162631;--box:#203847;--ink:#e3ecf1;--blue:#92cef9;--line:#395163;--sub:#b6cbd6;--math:#f4f9fc;--reaction:#7adccc}
+[data-dark] .part{color:#8cdbd5}[data-dark] .note{color:#ffdfb5;background:#423327}
+
+header button{margin-left:auto}
+main>h1{margin-bottom:1.3rem}
+section h3{font-size:1.08rem;color:var(--reaction);padding-top:1rem;border-top:1px solid var(--line);margin:1.2rem 0 .7rem}
+section h2+h3{padding-top:.2rem;border:0;margin-top:.5rem}
+section p strong{margin-right:.55em}
+section p{margin:.54rem 0}
+section p math{font-size:1.07em}
+section p.part{margin:0 0 .45rem}
+.math-line{padding:.55rem .4rem}
+.math-line math{font-size:1.14rem}
+details p{padding-left:0}
+details[open] summary{margin-bottom:.6rem}
+aside nav a{font-size:.95rem}
+@media(max-width:760px){
+  aside nav a{font-size:.85rem}
+  aside nav{gap:.35rem}
+  header{padding:.8rem}
+  header button{font-size:.78rem}
+  .math-line math{font-size:1rem}
+  .backlink{font-size:.85rem}
+  .layout{padding-top:1rem}
+  section p{line-height:1.72}
+}
+@media(max-width:360px){.math-line math{font-size:.94rem}}
+@media print{
+  button{display:none}
+  details::details-content{display:contents;content-visibility:visible}
+  html[data-dark]{--paper:white;--page:white;--ink:black;--math:black;--box:white;--sub:black;--reaction:black}
+  h2,h3,summary{break-after:avoid}
+  .math-line{break-inside:avoid}
+}
+</style></head>
+<body><a class="skip" href="#main">跳到正文</a><header><nav class="backlink" aria-label="当前位置"><a href="../../index.html">学科目录</a> / <a href="index.html">工程力学</a> / 材料力学<button id="theme" type="button" aria-pressed="false">夜间模式</button></nav></header>
+
+<div class="layout"><aside><nav aria-label="本章目录"><a href="#review">拉压与扭转</a><a href="#s6-1">挠度、转角与挠曲线</a><a href="#s6-2">弯矩与曲率</a><a href="#s6-3">积分法与刚度条件</a><a href="#s6-4">叠加法与基本工况</a><a href="#s6-5">超静定梁</a><a href="#s6-6">提高刚度</a></nav></aside>
+<main id="main"><p class="part">材料力学 · 知识体系</p><h1>第六章　弯曲变形</h1>
+<section id="review"><p class="part">回顾　·　课件 1–2 页</p><h2>杆件的基本变形</h2>
+<h3>轴向拉伸与压缩</h3>
+<p><strong>纵向应变与横向应变</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math> 分别为原长和原横向尺寸。单向受力、线弹性范围内，横向应变与纵向应变符号相反，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math> 为泊松比。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>L</mi></mrow><mrow><mi>L</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>&#x003B5;</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mi>b</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>&#x003B5;</mi></mrow></math></div>
+<p><strong>分段杆的轴向变形</strong>各段轴力、弹性模量与面积分别为常量时，总伸长或缩短量为各段变形的代数和。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>L</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mfrac><mrow><msub><mi>F</mi><mrow><mi>N</mi><mi>i</mi></mrow></msub><msub><mi>L</mi><mi>i</mi></msub></mrow><mrow><msub><mi>E</mi><mi>i</mi></msub><msub><mi>A</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+<h3>圆轴扭转</h3>
+<p><strong>单位长度扭转角与相对扭转角</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> 为扭矩，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><msub><mi>I</mi><mi>p</mi></msub></mrow></math> 为抗扭刚度。阶梯轴或分段常扭矩轴按段累加，刚度按最大单位长度扭转角校核。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003C6;</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mi>G</mi><msub><mi>I</mi><mi>p</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003C6;</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>L</mi></msubsup><mfrac><mrow><mi>T</mi></mrow><mrow><mi>G</mi><msub><mi>I</mi><mi>p</mi></msub></mrow></mfrac><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>x</mi></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C6;</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mfrac><mrow><msub><mi>T</mi><mi>i</mi></msub><msub><mi>L</mi><mi>i</mi></msub></mrow><mrow><msub><mi>G</mi><mi>i</mi></msub><msub><mi>I</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mo>max</mo><mo stretchy="false">&#x0007C;</mo><msup><mi>&#x003C6;</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mo stretchy="false">[</mo><msup><mi>&#x003C6;</mi><mi>&#x02032;</mi></msup><mo stretchy="false">]</mo></mrow></math></div>
+</section>
+<section id="s6-1"><p class="part">§6.1　·　课件 3–11 页</p><h2>工程中的弯曲变形问题</h2>
+<h3>工程中的变形要求</h3>
+<p><strong>限制变形</strong>轴和支承处过大的挠度或转角会引起爬坡、偏磨。卷板机转辊弯曲会使钢板厚度不均。</p>
+<p><strong>利用弹性变形</strong>车辆板弹簧需要足够的弹性变形来缓和冲击和振动。</p>
+<h3>描述弯曲变形的三个量</h3>
+<p><strong>挠度 w</strong>横截面形心在垂直于原梁轴线方向的线位移。向上为正，向下为负，单位为长度。</p>
+<p><strong>转角 θ</strong>横截面相对于原位置转过的角度，也就是截面法线转过的角度。由向右的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 轴转向挠曲线切线，逆时针为正，顺时针为负，以弧度计。</p>
+<p><strong>挠曲线</strong>梁轴线变形后的曲线，方程为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。忽略剪切变形时，切线斜率为转角的正切。小转角下，转角近似等于挠度对位置的一阶导数。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>tan</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>w</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B8;</mi><mo>&#x02248;</mo><msup><mi>w</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+</section>
+<section id="s6-2"><p class="part">§6.2　·　课件 12–16 页</p><h2>挠曲线的微分方程</h2>
+<h3>曲率、弯矩与转角</h3>
+<p><strong>曲率</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> 为挠曲线弧长，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> 为曲率半径，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mi>I</mi></mrow></math> 为抗弯刚度，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math> 取截面对中性轴的惯性矩。纯弯曲时曲率与弯矩成正比。细长梁横力弯曲忽略剪切变形后，沿梁逐截面采用同一关系。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003C1;</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>&#x003B8;</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>s</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>几何关系</strong>采用右手坐标系，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 向右，挠度向上为正。正弯矩对应正曲率，转角随弧长增大。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mi>arctan</mi><msup><mi>w</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi mathvariant="normal">d</mi><mi>s</mi><mo>&#x0003D;</mo><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>w</mi><mi>&#x02032;</mi></msup><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>x</mi></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003C1;</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>w</mi><mi>&#x02033;</mi></msup></mrow><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>w</mi><mi>&#x02032;</mi></msup><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msup><mo stretchy="false">]</mo><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></div>
+<h3>挠曲线近似微分方程</h3>
+<p><strong>适用条件</strong>平面弯曲，材料服从胡克定律，梁足够细长，可忽略剪力对变形的贡献。小变形下 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msup><mi>w</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x0007C;</mo><mo>&#x0226A;</mo><mn>1</mn></mrow></math>，弧长微元近似为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mi>I</mi><mspace width="0.167em" /><msup><mi>w</mi><mi>&#x02033;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+</section>
+<section id="s6-3"><p class="part">§6.3　·　课件 17–31 页</p><h2>用积分法求弯曲变形</h2>
+<h3>两次积分</h3>
+<p><strong>转角方程</strong>弯矩除以抗弯刚度得到近似曲率，沿梁长积分得到转角。若抗弯刚度随位置改变，应将它保留在积分号内。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><msup><mi>w</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x0222B;</mo><mfrac><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi><mi>I</mi></mrow></mfrac><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>x</mi><mo>&#x0002B;</mo><mi>C</mi></mrow></math></div>
+<p><strong>挠度方程</strong>再积分一次得到挠度。弯矩方程或抗弯刚度分段时，每段各有两个积分常数。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x0222B;</mo><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x0222B;</mo><mfrac><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi><mi>I</mi></mrow></mfrac><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>x</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi mathvariant="normal">d</mi><mi>x</mi><mo>&#x0002B;</mo><mi>C</mi><mi>x</mi><mo>&#x0002B;</mo><mi>D</mi></mrow></math></div>
+<h3>确定积分常数的条件</h3>
+<p><strong>简支端与滚动支座</strong>支座无竖向位移时 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，允许截面转动。</p>
+<p><strong>固定端</strong>无支座移动和转动时，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 且 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。</p>
+<p><strong>连续梁段的分界点</strong>左右挠度、转角分别相等。若分界点兼为无沉降的中间支座，两侧挠度还同时为零。</p>
+<p><strong>中间铰</strong>两侧挠度相等，铰允许相对转动，两侧转角可不同。</p>
+<p><strong>对称条件</strong>挠曲线关于某截面对称且该处光滑，截面转角为零。</p>
+<p><strong>无弯矩段</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 时曲率为零，转角恒定，挠度沿直线变化。该段可随相邻截面发生平移和转动。</p>
+<h3>变形极值与刚度条件</h3>
+<p><strong>最大挠度</strong>在连续光滑段内考察 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><msup><mi>w</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的位置，并比较端点和各分界处的挠度绝对值。非对称载荷下，最大挠度位置可偏离跨中和载荷点。</p>
+<p><strong>跨中挠度近似</strong>对课件讨论的无拐点简支梁，可用跨中挠度估计最大挠度。精确位置由转角零点和所在区间确定。</p>
+<p><strong>最大转角</strong>在光滑段内考察 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B8;</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>M</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的位置，并比较端点和分段边界的转角绝对值。</p>
+<p><strong>刚度条件</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>w</mi><mo stretchy="false">]</mo></mrow></math> 为许可挠度，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>&#x003B8;</mi><mo stretchy="false">]</mo></mrow></math> 为许可转角。分别限制挠度和转角的最大绝对值。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mo stretchy="false">&#x0007C;</mo><mi>w</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mo stretchy="false">[</mo><mi>w</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mo>max</mo><mo stretchy="false">&#x0007C;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mo stretchy="false">[</mo><mi>&#x003B8;</mi><mo stretchy="false">]</mo></mrow></math></div>
+</section>
+<section id="s6-4"><p class="part">§6.4　·　课件 32–46 页</p><h2>用叠加法求弯曲变形</h2>
+<h3>叠加原理</h3>
+<p><strong>适用条件</strong>小变形、线弹性，各工况的支承和刚度条件一致。按相同坐标和正方向叠加同一截面的同一变形量。</p>
+<p><strong>载荷叠加法</strong>把集中力、集中力偶、分布载荷分别作用的结果作代数相加。局部均布载荷也可用全跨载荷与局部反向载荷组合表示。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B8;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>&#x003B8;</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>变形叠加法</strong>在各段内力保持不变的前提下，把梁截开或将部分梁段视为刚体。切口处保留相互作用的力和力偶。外伸段的总变形包括连接截面的平移、转动及该段自身的弯曲变形。</p>
+<p><strong>刚体位移传递</strong>以连接截面 B 为基准，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mi>C</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>B</mi></msub></mrow></math> 是有向距离。相对变形以 B 截面为固定参考，左侧外伸时 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>w</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>B</mi></msub><mo>&#x0002B;</mo><mi>s</mi><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0002B;</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B8;</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow></math></div>
+<h3>简单载荷下的变形关系</h3>
+<p><strong>符号约定</strong>等截面梁的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mi>I</mi></mrow></math> 为常量。A 在左，B 在右，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 从 A 向右量，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> 为全长。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></math> 分别表示向下的力和均布载荷大小，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mi>e</mi></msub></mrow></math> 是力偶大小。偏置载荷距 A、B 分别为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mi>L</mi></mrow></math>。</p>
+<details><summary>悬臂梁 · 自由端顺时针力偶</summary>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>L</mi></mrow><mrow><mi>E</mi><mi>I</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>悬臂梁 · 自由端集中力</summary>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>L</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>E</mi><mi>I</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>悬臂梁 · 距固定端 a 处的集中力</summary>
+<p><strong>受弯段</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mi>a</mi></mrow></math></p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>a</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>直线段</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mi>L</mi></mrow></math></p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>x</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>E</mi><mi>I</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>w</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>L</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>悬臂梁 · 全长均布载荷</summary>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>q</mi><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>4</mn><mi>L</mi><mi>x</mi><mo>&#x0002B;</mo><mn>6</mn><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>24</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>q</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>q</mi><msup><mi>L</mi><mn>4</mn></msup></mrow><mrow><mn>8</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>简支梁 · 左端顺时针力偶</summary>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>L</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>L</mi></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>L</mi></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>最大挠度位置</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">&#x00029;</mo><mi>L</mi></mrow></math>。跨中挠度为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msub><mi>M</mi><mi>e</mi></msub><msup><mi>L</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>16</mn><mi>E</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>w</mi><msub><mo stretchy="false">&#x0007C;</mo><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><msqrt><mn>3</mn></msqrt><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>简支梁 · 右端逆时针力偶</summary>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>x</mi><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>L</mi></mrow><mrow><mn>6</mn><mi>E</mi><mi>I</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mi>L</mi></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>最大挠度位置</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>L</mi><mo>&#x0002F;</mo><msqrt><mn>3</mn></msqrt></mrow></math>。跨中挠度为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msub><mi>M</mi><mi>e</mi></msub><msup><mi>L</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>16</mn><mi>E</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>w</mi><msub><mo stretchy="false">&#x0007C;</mo><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><msqrt><mn>3</mn></msqrt><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>简支梁 · 距左端 a 处的顺时针力偶</summary>
+<p><strong>分段挠度</strong>左段取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，右段取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>x</mi><mo>&#x02212;</mo><mi>a</mi></mrow></math>。相反方向的力偶使下列各式反号。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>3</mn><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>x</mi><mo>&#x02212;</mo><msup><mi>x</mi><mn>3</mn></msup><mo>&#x0002B;</mo><mn>3</mn><mi>L</mi><msup><mi>u</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>3</mn><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mi>e</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>3</mn><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>简支梁 · 跨中集中力</summary>
+<p><strong>对称挠度</strong>取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> 为截面到较近支座的距离。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><mi>s</mi><mo stretchy="false">&#x00028;</mo><mn>3</mn><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>4</mn><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>48</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>16</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>48</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>简支梁 · 距左端 a 处的集中力</summary>
+<p><strong>左段</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mi>a</mi></mrow></math></p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><mi>b</mi><mi>x</mi><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>b</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>右段</strong>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>L</mi><mo>&#x02212;</mo><mi>x</mi></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mi>L</mi></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><mi>a</mi><mi>s</mi><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>a</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>支座转角</strong>当 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003E;</mo><mi>b</mi></mrow></math> 时，右支座的转角绝对值较大。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><mi>a</mi><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>a</mi><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002B;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>6</mn><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<p><strong>最大挠度</strong>当 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02265;</mo><mi>b</mi></mrow></math> 时，最大挠度在左段。若 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003C;</mo><mi>b</mi></mrow></math>，交换左右及 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math> 后从右端量距。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>w</mi><msub><mo stretchy="false">&#x0007C;</mo><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>b</mi><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>b</mi><mn>2</mn></msup><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow><mrow><mn>9</mn><msqrt><mn>3</mn></msqrt><mi>L</mi><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>F</mi><mi>b</mi><mo stretchy="false">&#x00028;</mo><mn>3</mn><msup><mi>L</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>4</mn><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>48</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+<details><summary>简支梁 · 全跨均布载荷</summary>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>q</mi><mi>x</mi><mo stretchy="false">&#x00028;</mo><msup><mi>L</mi><mn>3</mn></msup><mo>&#x02212;</mo><mn>2</mn><mi>L</mi><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>24</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>&#x003B8;</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>q</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>24</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>5</mn><mi>q</mi><msup><mi>L</mi><mn>4</mn></msup></mrow><mrow><mn>384</mn><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div>
+</details>
+</section>
+<section id="s6-5"><p class="part">§6.5　·　课件 47–52 页</p><h2>简单超静定梁</h2>
+<h3>约束与基本系统</h3>
+<p><strong>超静定梁</strong>仅凭独立静力平衡方程无法求出全部支反力的梁。</p>
+<p><strong>多余约束与多余反力</strong>在维持几何稳定所必需的约束之外，可解除的独立约束为多余约束，对应的支反力或反力偶为多余反力。</p>
+<p><strong>超静定次数</strong>独立多余约束的数目。对课件的简单梁，等于未知反力分量数减去可用的独立平衡方程数。</p>
+<p><strong>静定基</strong>解除全部多余约束后得到的几何稳定的静定基本系统。</p>
+<p><strong>相当系统</strong>在静定基上施加原载荷和多余反力，使其受力与变形满足原系统的条件。</p>
+<h3>变形协调与补充方程</h3>
+<p><strong>几何关系</strong>解除竖向支承时，原支点的总挠度满足原约束。解除固定端转动约束时，原固定端的总转角满足原约束。</p>
+<p><strong>物理关系</strong>用积分法或叠加法将外载荷、多余反力引起的变形分别写成力与抗弯刚度的函数。</p>
+<p><strong>补充方程</strong>无支座沉降或转动时，对应的总位移为零。一次超静定梁用一个独立协调条件求多余反力，其余反力由平衡方程确定。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>w</mi><mrow><mi>B</mi><mo>&#x0002C;</mo><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>w</mi><mrow><mi>B</mi><mo>&#x0002C;</mo><msub><mi>R</mi><mi>B</mi></msub></mrow></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mrow><mi>A</mi><mo>&#x0002C;</mo><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B8;</mi><mrow><mi>A</mi><mo>&#x0002C;</mo><msub><mi>M</mi><mi>A</mi></msub></mrow></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+</section>
+<section id="s6-6"><p class="part">§6.6　·　课件 53–58 页</p><h2>提高弯曲刚度的措施</h2>
+<h3>影响弯曲变形的因素</h3>
+<p><strong>结构与载荷</strong>支承方式、跨度、载荷类型、大小及位置决定弯矩分布。相同支承形式和相对加载位置下，集中力引起的挠度与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo></mrow></math> 成正比，全跨均布载荷引起的挠度与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><msup><mi>L</mi><mn>4</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo></mrow></math> 成正比。</p>
+<p><strong>分布力偶</strong>上下表面等大反向的纵向分布力相距 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math> 时，形成力偶集度 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>q</mi><mi>h</mi></mrow></math>，由其产生的弯矩确定曲率。</p>
+<h3>降低弯矩</h3>
+<p><strong>支承与传力路径</strong>缩短跨度、增加支承、调整支座位置，使载荷靠近支座或通过支座传递。改变结构可让载荷直接由箱体承担，减小轴的受弯程度。</p>
+<p><strong>载荷分布</strong>在合力相同的条件下，适当把集中载荷分散到更长的受载区，降低弯矩峰值。</p>
+<h3>增大抗弯刚度</h3>
+<p><strong>提高截面惯性矩 I</strong>增大有效截面高度，使更多材料远离中性轴。常用工字形、箱形、槽形和 T 形截面。</p>
+<p><strong>提高弹性模量 E</strong>材料刚度取决于弹性模量。高强度合金钢与低碳钢的弹性模量接近，等尺寸替换时强度可提高，抗弯刚度变化很小。</p>
+</section>
+<nav class="pages" aria-label="章节导航"><a href="materials-5.html">上一章 · 弯曲应力</a><a href="index.html">工程力学章节目录</a></nav></main></div>
+<script>
+const byId = id => document.getElementById(id);
+byId('theme').onclick=()=>{
+  const dark=document.documentElement.toggleAttribute('data-dark');
+  byId('theme').setAttribute('aria-pressed',String(dark));
+  byId('theme').textContent=dark?'日间模式':'夜间模式';
+};
+const links=[...document.querySelectorAll('aside a')];
+function markSection(){
+  const active=links.filter(a=>byId(a.hash.slice(1)).getBoundingClientRect().top<=100).pop() || links[0];
+  for(const link of links){
+    if(link===active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.addEventListener('scroll',markSection,{passive:true});
+markSection();
+if(!CSS.supports('math-style','normal')){
+  const fallback=document.createElement('script');
+  fallback.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js';
+  document.head.append(fallback);
+}
+</script></body></html>

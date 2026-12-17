@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第五章　弯曲应力 · 材料力学知识体系</title><link rel="stylesheet" href="reader.css">
+<style>button{font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--blue);padding:.3rem .55rem;cursor:pointer}
+aside nav a[aria-current]{border-color:var(--reaction);color:var(--reaction);font-weight:700;background:var(--box)}
+html[data-dark]{color-scheme:dark;--page:#0d1922;--paper:#162631;--box:#203847;--ink:#e3ecf1;--blue:#92cef9;--line:#395163;--sub:#b6cbd6;--math:#f4f9fc;--reaction:#7adccc}
+[data-dark] .part{color:#8cdbd5}[data-dark] .note{color:#ffdfb5;background:#423327}
+
+header button{margin-left:auto}
+main>h1{margin-bottom:1.3rem}
+section h3{font-size:1.08rem;color:var(--reaction);padding-top:1rem;border-top:1px solid var(--line);margin:1.2rem 0 .7rem}
+section h2+h3{padding-top:.2rem;border:0;margin-top:.5rem}
+section p strong{margin-right:.55em}
+section p{margin:.54rem 0}
+section p math{font-size:1.07em}
+section p.part{margin:0 0 .45rem}
+.math-line{padding:.55rem .4rem}
+.math-line math{font-size:1.14rem}
+details p{padding-left:0}
+details[open] summary{margin-bottom:.6rem}
+aside nav a{font-size:.95rem}
+@media(max-width:760px){
+  aside nav a{font-size:.85rem}
+  aside nav{gap:.35rem}
+  header{padding:.8rem}
+  header button{font-size:.78rem}
+  .math-line math{font-size:1rem}
+  .backlink{font-size:.85rem}
+  .layout{padding-top:1rem}
+  section p{line-height:1.72}
+}
+@media(max-width:360px){.math-line math{font-size:.94rem}}
+@media print{
+  button{display:none}
+  details::details-content{display:contents;content-visibility:visible}
+  html[data-dark]{--paper:white;--page:white;--ink:black;--math:black;--box:white;--sub:black;--reaction:black}
+  h2,h3,summary{break-after:avoid}
+  .math-line{break-inside:avoid}
+}
+</style></head>
+<body><a class="skip" href="#main">跳到正文</a><header><nav class="backlink" aria-label="当前位置"><a href="../../index.html">学科目录</a> / <a href="index.html">工程力学</a> / 材料力学<button id="theme" type="button" aria-pressed="false">夜间模式</button></nav></header>
+
+<div class="layout"><aside><nav aria-label="本章目录"><a href="#s5-1">弯曲形式与假设</a><a href="#s5-2">纯弯曲正应力</a><a href="#s5-3">正应力强度</a><a href="#s5-4">切应力与连接</a><a href="#s5-6">提高强度与等强度梁</a></nav></aside>
+<main id="main"><p class="part">材料力学 · 知识体系</p><h1>第五章　弯曲应力</h1>
+<section id="s5-1"><p class="part">§5.1　·　课件 1–5 页</p><h2>概述</h2>
+<h3>弯曲形式与截面内力</h3>
+<p><strong>纯弯曲</strong>梁段各截面只有弯矩 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math>，剪力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，弯矩沿该段保持不变。</p>
+<p><strong>横力弯曲</strong>梁段同时传递弯矩与剪力。横截面上的正应力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> 合成弯矩，切应力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> 的合力为剪力。</p>
+<p><strong>平面弯曲</strong>外力及力偶作用在同一主轴平面内，梁轴线弯成该平面内的曲线。</p>
+<h3>纯弯曲的变形与假设</h3>
+<p><strong>纵向纤维</strong>纵线弯成圆弧，受拉侧伸长，受压侧缩短。正弯矩使上缘受压、下缘受拉，负弯矩时相反。</p>
+<p><strong>平面假设</strong>横截面变形后仍为平面，各截面相对转动，且仍垂直于变形后的梁轴线。</p>
+<p><strong>纤维间无挤压假设</strong>忽略纵向纤维之间的横向正应力，各纤维按单向拉伸或压缩处理。</p>
+<h3>截面上的几何关系</h3>
+<p><strong>中性层与中性轴</strong>纵向长度不变的纤维组成中性层。中性层与横截面的交线为中性轴。</p>
+<p><strong>纵向对称面与截面对称轴</strong>纵向对称面把梁分为镜像的两部分。它与横截面的交线是截面对称轴。在对称弯曲下，这条轴与中性轴垂直。</p>
+</section>
+<section id="s5-2"><p class="part">§5.2　·　课件 6–10 页</p><h2>纯弯曲时的正应力</h2>
+<h3>变形几何关系</h3>
+<p><strong>坐标与曲率</strong>取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 沿梁轴，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math> 沿中性轴，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> 自中性轴向下为正。中性层曲率半径为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math>，相邻截面转角为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">d</mi><mi>&#x003B8;</mi></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">d</mi><mi>x</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>&#x003B8;</mi></mrow></math></div>
+<p><strong>纵向线应变</strong>距中性轴 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> 的纤维变形后长为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003C1;</mi><mo>&#x0002B;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mi mathvariant="normal">d</mi><mi>&#x003B8;</mi></mrow></math>。纵向应变沿高度线性变化，在中性轴为零。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>&#x003C1;</mi></mrow></mfrac></mrow></math></div>
+<h3>物理关系</h3>
+<p><strong>胡克定律</strong>均质材料在比例极限内，纵向正应力随纤维到中性轴的有向距离线性变化。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math> 为弹性模量。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C3;</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mi>E</mi><msub><mi>&#x003B5;</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>E</mi><mi>y</mi></mrow><mrow><mi>&#x003C1;</mi></mrow></mfrac></mrow></math></div>
+<h3>静力关系</h3>
+<p><strong>轴力为零</strong>全截面对中性轴的静矩为零，中性轴通过截面形心。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>&#x0222B;</mo><mi>A</mi></msub><msub><mi>&#x003C3;</mi><mi>x</mi></msub><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>S</mi><mi>z</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mi>A</mi></msub><mi>y</mi><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+<p><strong>绕 y 轴的弯矩为零</strong>截面的惯性积为零，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi></mrow></math> 为形心主轴。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> 为对称轴时自然满足。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>&#x0222B;</mo><mi>A</mi></msub><mi>z</mi><msub><mi>&#x003C3;</mi><mi>x</mi></msub><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>I</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mi>A</mi></msub><mi>y</mi><mi>z</mi><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+<p><strong>绕 z 轴的弯矩</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></math> 是整个截面对中性轴的惯性矩，单位为长度的四次方。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><msub><mi>I</mi><mi>z</mi></msub></mrow></math> 是梁的抗弯刚度。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>M</mi><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mi>A</mi></msub><mi>y</mi><msub><mi>&#x003C3;</mi><mi>x</mi></msub><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mi>A</mi></msub><msup><mi>y</mi><mn>2</mn></msup><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi></mrow></math></div>
+<h3>曲率与正应力</h3>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003C1;</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>E</mi><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C3;</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>M</mi><mi>y</mi></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac></mrow></math></div>
+<p><strong>适用范围</strong>均质线弹性等直梁的平面纯弯曲。截面形状可任意，满足对称弯曲条件即可。截面缓慢变化的梁、初始曲率很小的曲梁可近似采用。</p>
+</section>
+<section id="s5-3"><p class="part">§5.3　·　课件 11–31 页</p><h2>横力弯曲时的正应力</h2>
+<h3>横力弯曲的近似</h3>
+<p><strong>细长梁</strong>剪切使横截面翘曲，纵向纤维间也会相互挤压。课件对跨高比 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0002F;</mo><mi>h</mi><mo>&#x0003E;</mo><mn>5</mn></mrow></math> 的细长梁仍采用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mi>M</mi><mi>y</mi><mo>&#x0002F;</mo><msub><mi>I</mi><mi>z</mi></msub></mrow></math> 计算弯曲正应力。</p>
+<p><strong>分布规律</strong>同一截面上等高度各点的正应力相同，离中性轴越远，绝对值越大。沿梁长，同一高度处的应力随 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>I</mi><mi>z</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math> 变化。</p>
+<h3>抗弯截面系数</h3>
+<p><strong>截面系数</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> 为中性轴到所考察边缘的距离，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>z</mi></msub></mrow></math> 的单位为长度的三次方。上下缘距离不同时分别计算。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>W</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow><mrow><mi>c</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003C3;</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>W</mi><mi>z</mi></msub></mrow></mfrac></mrow></math></div>
+<p><strong>矩形截面</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> 为平行于中性轴的宽度，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math> 为垂直于中性轴的高度。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mrow><mn>12</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>W</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></div>
+<p><strong>实心圆截面</strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> 为直径。弯曲用直径轴惯性矩与抗弯截面系数，扭转用极惯性矩与抗扭截面系数。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C0;</mi><msup><mi>d</mi><mn>4</mn></msup></mrow><mrow><mn>64</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>W</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C0;</mi><msup><mi>d</mi><mn>3</mn></msup></mrow><mrow><mn>32</mn></mrow></mfrac></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>W</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>W</mi><mi>z</mi></msub></mrow></math></div>
+<p><strong>组合截面与开孔</strong>各部分对同一中性轴的惯性矩按实有面积相加，孔洞部分扣除。净截面决定局部抗弯能力。</p>
+<h3>正应力强度条件</h3>
+<p><strong>等截面、拉压许用应力相同</strong>最大绝对弯矩所在截面控制强度。可据此校核强度、确定截面尺寸或反求许可载荷。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><msub><mo stretchy="false">&#x0007C;</mo><mrow><mo>max</mo></mrow></msub></mrow><mrow><msub><mi>W</mi><mi>z</mi></msub></mrow></mfrac><mo>&#x02264;</mo><mo stretchy="false">[</mo><mi>&#x003C3;</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>W</mi><mi>z</mi></msub><mo>&#x02265;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><msub><mo stretchy="false">&#x0007C;</mo><mrow><mo>max</mo></mrow></msub></mrow><mrow><mo stretchy="false">[</mo><mi>&#x003C3;</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
+<p><strong>变截面梁与阶梯轴</strong>在弯矩较大、截面削弱和尺寸突变处，分别比较 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><msub><mi>W</mi><mi>z</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。轴向拉压、扭转、弯曲的对应应力量分别为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>N</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>A</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>T</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><msub><mi>W</mi><mi>t</mi></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><msub><mi>W</mi><mi>z</mi></msub></mrow></math>。</p>
+<p><strong>拉压许用应力不同</strong>对正、负弯矩控制截面分别确定受拉边和受压边。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mi>c</mi></msub></mrow></math> 是中性轴到两侧最外纤维的距离，拉压各自满足强度条件。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><mo stretchy="false">&#x0007C;</mo><msub><mi>c</mi><mi>t</mi></msub></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac><mo>&#x02264;</mo><mo stretchy="false">[</mo><msub><mi>&#x003C3;</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><mo stretchy="false">&#x0007C;</mo><msub><mi>c</mi><mi>c</mi></msub></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac><mo>&#x02264;</mo><mo stretchy="false">[</mo><msub><mi>&#x003C3;</mi><mi>c</mi></msub><mo stretchy="false">]</mo></mrow></math></div>
+<h3>截面受力与连接方式</h3>
+<p><strong>自由叠合与整体连接</strong>层间可自由滑移时各层独立弯曲，各有中性轴。可靠连接传递纵向剪力后，整截面共同弯曲。相同总尺寸、相同弯矩下，由 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 片等宽、等厚的矩形薄片沿高度叠放并均分载荷时，自由叠合的最大正应力为整体梁的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 倍。</p>
+<p><strong>偏心轴向力</strong>把力移到形心后得到轴力及绕两条形心主轴的弯矩。各点正应力由轴向应力和两个方向的弯曲应力按拉正压负叠加，矩形截面比较四角。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>F</mi><mi>N</mi></msub></mrow><mrow><mi>A</mi></mrow></mfrac><mtext>&#x000A0;</mtext><mi>&#x000B1;</mi><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>M</mi><mi>y</mi></msub><mi>z</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>I</mi><mi>y</mi></msub></mrow></mfrac><mtext>&#x000A0;</mtext><mi>&#x000B1;</mi><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>M</mi><mi>z</mi></msub><mi>y</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac></mrow></math></div>
+</section>
+<section id="s5-4"><p class="part">§5.4　·　课件 32–57 页</p><h2>弯曲切应力</h2>
+<h3>切应力公式与各量含义</h3>
+<p><strong>矩形截面的假设</strong>横截面上切应力与剪力同向，同一高度沿宽度均匀分布。纵向切应力与横截面上对应的切应力互等。</p>
+<p><strong>局部静矩</strong>沿计算点作平行于中性轴的线，取线外一侧面积 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mo>&#x0002A;</mo></msup></mrow></math>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup></mrow></math> 为该部分对中性轴的静矩，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math> 为其形心坐标。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></math> 取全截面，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math> 取所求高度的实际宽度。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mrow><msup><mi>A</mi><mo>&#x0002A;</mo></msup></mrow></msub><msub><mi>y</mi><mn>1</mn></msub><mspace width="0.167em" /><mi mathvariant="normal">d</mi><mi>A</mi><mo>&#x0003D;</mo><msup><mi>A</mi><mo>&#x0002A;</mo></msup><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></div>
+<p><strong>纵向平衡</strong>截出部分的轴向合力为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo>&#x0002F;</mo><msub><mi>I</mi><mi>z</mi></msub></mrow></math>。相邻截面的合力差由层间剪力平衡，结合 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">d</mi><mi>M</mi><mo>&#x0002F;</mo><mi mathvariant="normal">d</mi><mi>x</mi><mo>&#x0003D;</mo><msub><mi>F</mi><mi>s</mi></msub></mrow></math> 和切应力互等定理，得到切应力大小。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<h3>矩形截面</h3>
+<p><strong>分布规律</strong>切应力沿高度呈抛物线分布。上、下自由边缘切应力为零，正应力绝对值最大，处于单向拉压状态。中性轴上正应力为零，切应力最大，处于纯剪切状态。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mi>b</mi><mn>2</mn></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x02212;</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mn>2</mn><mi>A</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>4</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mn>2</mn><mi>A</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>&#x003C4;</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msub></mrow></math></div>
+<h3>工字形截面</h3>
+<p><strong>腹板</strong>对上下对称的理想工字形截面，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0002C;</mo><mi>h</mi></mrow></math> 为翼缘宽和截面总高，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>h</mi><mn>0</mn></msub></mrow></math> 为腹板厚度和净高。腹板内的静矩包括一侧翼缘和相应的部分腹板。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><msup><mi>h</mi><mn>2</mn></msup><mo>&#x02212;</mo><msubsup><mi>h</mi><mn>0</mn><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow><mn>8</mn></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>b</mi><mn>0</mn></msub></mrow><mn>2</mn></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msubsup><mi>h</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mn>4</mn></mfrac><mo>&#x02212;</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub><msub><mi>b</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div>
+<p><strong>腹板内的极值</strong>中性轴处最大，靠近上下翼缘交界处最小。薄腹板中两值较接近。课件所述常用工字梁的腹板约承担总剪力的 95%–97%，可用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>b</mi><mn>0</mn></msub><msub><mi>h</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math> 估算腹板平均切应力。</p>
+<p><strong>翼缘</strong>切应力既有平行于剪力的分量，也有垂直于剪力的分量。其数值一般小于腹板切应力。</p>
+<h3>实心圆截面</h3>
+<p><strong>方向与分量</strong>边缘切应力沿圆周切向，对称轴上沿剪力方向。假设同一水平弦上各点的切应力作用线交于一点，沿剪力方向的分量 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C4;</mi><mi>y</mi></msub></mrow></math> 相等。计算该分量时，局部宽度取弦长。</p>
+<p><strong>最大值</strong>中性轴处弦长为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>R</mi></mrow></math>，半圆静矩大小为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><msup><mi>R</mi><mn>3</mn></msup><mo>&#x0002F;</mo><mn>3</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mi>&#x003C0;</mi><msup><mi>R</mi><mn>4</mn></msup><mo>&#x0002F;</mo><mn>4</mn></mrow></math>。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>4</mn><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mn>3</mn><mi>A</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msub><mi>&#x003C4;</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msub></mrow></math></div>
+<h3>切应力强度与连接</h3>
+<p><strong>强度条件</strong>对各危险截面及相关高度比较切应力。型钢可按 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>z</mi></msub></mrow></math> 初选，再用腹板厚度和型钢表中的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>z</mi></msub><mo>&#x0002F;</mo><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup></mrow></math> 复核。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02264;</mo><mo stretchy="false">[</mo><mi>&#x003C4;</mi><mo stretchy="false">]</mo></mrow></math></div>
+<p><strong>正、切应力的相对大小</strong>在自由端受横向集中力的等截面悬臂梁中，最大正应力与最大切应力之比，矩形为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>L</mi><mo>&#x0002F;</mo><mi>h</mi></mrow></math>，实心圆为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mi>L</mi><mo>&#x0002F;</mo><mi>d</mi></mrow></math>。常见细长实心梁通常由正应力控制。</p>
+<p><strong>需校核剪切强度的情形</strong>短粗梁、支座附近受大集中力的梁、高而薄的非标准工字梁腹板，以及焊缝、铆钉和胶合面。胶合面按所在高度的静矩和连接材料的许用切应力校核。</p>
+<p><strong>纵向剪流</strong>连接面上每单位梁长传递的剪力，单位为力除以长度。两条对称胶缝共同连接一块板时，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup></mrow></math> 取这整块板对中性轴的静矩，每条胶缝承担总剪流的一半。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mrow><mi>&#x003C4;</mi><mo>&#x0002C;</mo><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>q</mi><mrow><mi>&#x003C4;</mi><mo>&#x0002C;</mo><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>F</mi><mi>s</mi></msub><msubsup><mi>S</mi><mi>z</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mn>2</mn><msub><mi>I</mi><mi>z</mi></msub></mrow></mfrac></mrow></math></div>
+</section>
+<section id="s5-6"><p class="part">§5.6　·　课件 58–71 页</p><h2>提高弯曲强度的措施</h2>
+<h3>减小最大弯矩</h3>
+<p><strong>载荷布置</strong>分散集中载荷，缩短载荷到支座的力臂，减小弯矩峰值。</p>
+<p><strong>支座位置</strong>利用外伸段的负弯矩平衡跨内正弯矩。全长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> 上均布载荷、两支座对称内移时，内移量约 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.207</mn><mi>L</mi></mrow></math> 可使支座和跨中弯矩绝对值相等。</p>
+<h3>增大抗弯截面系数</h3>
+<p><strong>截面形状</strong>相同面积下，用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>z</mi></msub><mo>&#x0002F;</mo><mi>A</mi></mrow></math> 比较材料利用率。把材料布置在远离中性轴的位置，常用工字形、槽形、环形和箱形截面。</p>
+<p><strong>截面方向</strong>矩形截面 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mi>b</mi><msup><mi>h</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>6</mn></mrow></math>。长边 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003E;</mo><mi>b</mi></mrow></math> 时，竖放与平放的抗弯截面系数之比为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002F;</mo><mi>b</mi></mrow></math>。</p>
+<h3>按材料的拉压性能布置截面</h3>
+<p><strong>拉压强度接近</strong>可采用关于中性轴对称的矩形、圆形或工字形截面。</p>
+<p><strong>抗拉弱、抗压强</strong>使中性轴靠近受拉侧，减小受拉边缘距离。T 形截面的放置方向由控制弯矩的符号决定。钢筋混凝土梁在受拉区配置受力钢筋。</p>
+<h3>等强度梁</h3>
+<p><strong>定义</strong>按弯曲正应力设计，使各截面的最大正应力相等并达到许用应力。截面系数随弯矩绝对值变化。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>W</mi><mi>z</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">[</mo><mi>&#x003C3;</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
+<p><strong>矩形截面变高度或变宽度</strong>对跨中受集中力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> 的简支梁，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 从最近支座量起，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math>。宽度不变时高度按平方根变化，高度不变时宽度线性变化。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>3</mn><mi>F</mi><mi>x</mi></mrow><mrow><mi>b</mi><mo stretchy="false">[</mo><mi>&#x003C3;</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow></msqrt><mo>&#x0002C;</mo><mspace width="2em" /><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><mi>F</mi><mi>x</mi></mrow><mrow><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="false">[</mo><mi>&#x003C3;</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
+<p><strong>支座附近的最小尺寸</strong>弯矩趋于零时仍有剪力，按剪切强度限制最小高度或宽度。相关结构形式有鱼腹梁、叠板弹簧和等强度轴。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>h</mi><mrow><mo>min</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><mi>F</mi></mrow><mrow><mn>4</mn><mi>b</mi><mo stretchy="false">[</mo><mi>&#x003C4;</mi><mo stretchy="false">]</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>b</mi><mrow><mo>min</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><mi>F</mi></mrow><mrow><mn>4</mn><mi>h</mi><mo stretchy="false">[</mo><mi>&#x003C4;</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
+</section>
+<nav class="pages" aria-label="章节导航"><a href="materials-4.html">上一章 · 弯曲内力</a><a href="index.html">工程力学章节目录</a><a href="materials-6.html">下一章 · 弯曲变形</a></nav></main></div>
+<script>
+const byId = id => document.getElementById(id);
+byId('theme').onclick=()=>{
+  const dark=document.documentElement.toggleAttribute('data-dark');
+  byId('theme').setAttribute('aria-pressed',String(dark));
+  byId('theme').textContent=dark?'日间模式':'夜间模式';
+};
+const links=[...document.querySelectorAll('aside a')];
+function markSection(){
+  const active=links.filter(a=>byId(a.hash.slice(1)).getBoundingClientRect().top<=100).pop() || links[0];
+  for(const link of links){
+    if(link===active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.addEventListener('scroll',markSection,{passive:true});
+markSection();
+if(!CSS.supports('math-style','normal')){
+  const fallback=document.createElement('script');
+  fallback.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js';
+  document.head.append(fallback);
+}
+</script></body></html>
